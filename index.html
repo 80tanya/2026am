@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>라면 조리 타이머</title>
+<style>
+  body { 
+    font-family: 'Malgun Gothic', sans-serif; 
+    text-align: center; 
+    margin-top: 50px; 
+    background-color: #fff9e6;
+  }
+  .container {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    display: inline-block;
+  }
+  select { 
+    padding: 10px; 
+    font-size: 16px; 
+    margin-bottom: 20px; 
+    border-radius: 5px;
+  }
+  #display { 
+    font-size: 64px; 
+    margin: 20px; 
+    font-weight: bold; 
+    color: #d32f2f;
+  }
+  button { 
+    padding: 10px 20px; 
+    font-size: 16px; 
+    margin: 5px; 
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+  .btn-start { background-color: #4CAF50; color: white; }
+  .btn-pause { background-color: #ff9800; color: white; }
+  .btn-reset { background-color: #f44336; color: white; }
+</style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>🍜 완벽한 라면 타이머</h2>
+    <select id="ramenSelect">
+      <option value="270">신라면 (4분 30초)</option>
+      <option value="300">너구리 (5분)</option>
+      <option value="300">짜파게티 (5분)</option>
+      <option value="270">안성탕면 (4분 30초)</option>
+      <option value="300">불닭볶음면 (5분)</option>
+      <option value="240">진라면 (4분)</option>
+      <option value="210">삼양라면 (3분 30초)</option>
+      <option value="180">비빔면 (3분)</option>
+      <option value="180">왕뚜껑 컵 (3분)</option>
+    </select>
+    
+    <div id="display">04:30</div>
+    
+    <div>
+      <button class="btn-start" onclick="startTimer()">시작</button>
+      <button class="btn-pause" onclick="pauseTimer()">일시정지</button>
+      <button class="btn-reset" onclick="resetTimer()">초기화</button>
+    </div>
+  </div>
+
+  <script>
+    let timerInterval;
+    let timeLeft = 0;
+    let isRunning = false;
+
+    function updateDisplay() {
+      const m = Math.floor(timeLeft / 60).toString().padStart(2, '0');
+      const s = (timeLeft % 60).toString().padStart(2, '0');
+      document.getElementById('display').innerText = `${m}:${s}`;
+    }
+
+    function setInitialTime() {
+      if(!isRunning) {
+        timeLeft = parseInt(document.getElementById('ramenSelect').value);
+        updateDisplay();
+      }
+    }
+
+    document.getElementById('ramenSelect').addEventListener('change', () => {
+      pauseTimer();
+      setInitialTime();
+    });
+
+    function startTimer() {
+      if(isRunning) return;
+      if(timeLeft === 0) setInitialTime();
+      isRunning = true;
+      timerInterval = setInterval(() => {
+        if(timeLeft > 0) {
+          timeLeft--;
+          updateDisplay();
+        } else {
+          clearInterval(timerInterval);
+          isRunning = false;
+          alert("🍜 띠링! 라면이 알맞게 익었어요! 맛있게 드세요!");
+        }
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      clearInterval(timerInterval);
+      isRunning = false;
+    }
+
+    function resetTimer() {
+      pauseTimer();
+      setInitialTime();
+    }
+
+    // 페이지 로드 시 초기화
+    setInitialTime();
+  </script>
+
+</body>
+</html>
